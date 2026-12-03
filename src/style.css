@@ -1,0 +1,169 @@
+/* 全局样式：移动端友好（480px 壳），暖橙绿色系 */
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #2d2a26;
+  --ink-2: #7a756c;
+  --line: #efe9e0;
+  --brand: #ff7a45;
+  --brand-deep: #e85d24;
+  --green: #3ba272;
+  --green-bg: #e8f6ef;
+  --warn: #d48806;
+  --warn-bg: #fff8e6;
+  --danger: #d45540;
+  --danger-bg: #fdeeee;
+  --info-bg: #eef4ff;
+  --info: #3370ff;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+#app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; }
+
+.page { flex: 1; padding: 12px 14px 96px; animation: fadeUp .28s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(90, 60, 30, .07);
+  padding: 14px; margin-bottom: 12px;
+}
+.h-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+.h-sub { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+
+.btn {
+  border: none; border-radius: 10px; padding: 8px 14px;
+  background: var(--brand); color: #fff; font-size: 13px; font-weight: 600;
+  transition: transform .12s ease, filter .12s ease;
+}
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+.btn.ghost {
+  background: #fff; color: var(--brand); border: 1px solid var(--brand);
+}
+.btn.mini { padding: 4px 10px; font-size: 12px; border-radius: 8px; }
+.btn:disabled { background: #d9d2c7; cursor: not-allowed; }
+
+.chip {
+  display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px;
+  background: var(--brand-bg, #fff3ec); color: var(--brand-deep);
+}
+.chip.green { background: var(--green-bg); color: var(--green); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.danger { background: var(--danger-bg); color: var(--danger); }
+.chip.gray { background: #f1ede7; color: var(--ink-2); }
+
+.empty {
+  text-align: center; color: var(--ink-2); padding: 40px 20px; font-size: 13px;
+}
+.empty .big { font-size: 40px; margin-bottom: 10px; }
+
+/* 底部导航 */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  display: flex; padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+.tabbar a {
+  flex: 1; text-align: center; text-decoration: none;
+  color: var(--ink-2); font-size: 11px; padding: 4px 0;
+}
+.tabbar a .ic { font-size: 20px; display: block; }
+.tabbar a.router-link-active { color: var(--brand); font-weight: 700; }
+
+/* 顶部 */
+.topbar {
+  padding: 14px 14px 6px;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.topbar h1 { font-size: 20px; font-weight: 800; }
+.topbar .desc { color: var(--ink-2); font-size: 12px; }
+
+/* 食材 chips */
+.food-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.food-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: 5px 11px; background: #fff; font-size: 13px;
+  transition: border-color .12s;
+}
+.food-chip:hover { border-color: var(--brand); }
+
+/* 搜索 */
+.search {
+  width: 100%; padding: 9px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; outline: none;
+  font-size: 13px; margin-bottom: 12px;
+}
+.search:focus { border-color: var(--brand); }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(40,30,20,.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 100; animation: maskIn .18s ease;
+}
+@keyframes maskIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: #fff; width: 100%; max-width: 480px;
+  border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height: 82vh; overflow: auto; animation: slideUp .22s ease;
+}
+@keyframes slideUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.modal-head h3 { font-size: 17px; }
+.modal-close {
+  margin-left: auto; border: none; background: #f1ede7; color: var(--ink-2);
+  width: 28px; height: 28px; border-radius: 50%; font-size: 15px;
+}
+
+/* 营养条 */
+.nutri-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
+.nutri-row .label { width: 58px; color: var(--ink-2); }
+.nutri-row .val { width: 86px; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.nutri-track {
+  flex: 1; height: 8px; border-radius: 6px; background: #f1ede7; position: relative; overflow: hidden;
+}
+.nutri-fill { height: 100%; border-radius: 6px; background: var(--green); transition: width .4s ease; }
+.nutri-fill.low { background: var(--warn); }
+.nutri-fill.high { background: var(--danger); }
+.nutri-range {
+  position: absolute; top: 0; bottom: 0;
+  background: rgba(59,162,114,.18); border-left: 1px dashed var(--green); border-right: 1px dashed var(--green);
+}
+
+/* 步骤 */
+.step { display: flex; gap: 10px; margin: 9px 0; }
+.step .no {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.step .tx { color: var(--ink); font-size: 13.5px; }
+
+.tip-note {
+  background: var(--warn-bg); border-radius: 10px; padding: 9px 12px;
+  font-size: 12.5px; color: var(--warn); margin-top: 10px;
+}
+
+/* 数量加减器 */
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper button {
+  width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; font-size: 14px; color: var(--ink); line-height: 1;
+}
+.stepper button:hover { border-color: var(--brand); color: var(--brand); }
+.stepper .n { min-width: 30px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
